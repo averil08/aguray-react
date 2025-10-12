@@ -19,14 +19,14 @@ const AguraySystem = () => {
   const [notificationMessage, setNotificationMessage] = useState('');
   
   const [patients, setPatients] = useState([
-    { id: 1, queueNum: '001', name: 'Maria Santos', service: 'Pediatrics', symptoms: ['Fever', 'Cough'], status: 'done' },
-    { id: 2, queueNum: '002', name: 'Juan Dela Cruz', service: 'Pediatrics', symptoms: ['Rash', 'Itching'], status: 'done' },
-    { id: 3, queueNum: '003', name: 'Ana Reyes', service: 'Pediatrics', symptoms: ['Stomach Pain'], status: 'done' },
-    { id: 4, queueNum: '004', name: 'Pedro Garcia', service: 'Pediatrics', symptoms: ['Headache', 'Fever'], status: 'done' },
-    { id: 5, queueNum: '005', name: 'Rosa Martinez', service: 'Pediatrics', symptoms: ['Cough', 'Sore Throat'], status: 'in progress' },
-    { id: 6, queueNum: '006', name: 'Carlos Lopez', service: 'Pediatrics', symptoms: ['Fever', 'Vomiting'], status: 'waiting' },
-    { id: 7, queueNum: '007', name: 'Linda Torres', service: 'Pediatrics', symptoms: ['Ear Pain'], status: 'waiting' },
-    { id: 8, queueNum: '008', name: 'Miguel Ramos', service: 'Pediatrics', symptoms: ['Diarrhea', 'Stomach Pain'], status: 'waiting' },
+    { id: 1, queueNum: '001', name: 'Maria Santos', age: '25', service: 'Pediatrics', symptoms: ['Fever', 'Cough'], status: 'done' },
+    { id: 2, queueNum: '002', name: 'Juan Dela Cruz', age: '23', service: 'Pediatrics', symptoms: ['Rash', 'Itching'], status: 'done' },
+    { id: 3, queueNum: '003', name: 'Ana Reyes', age: '20', service: 'Pediatrics', symptoms: ['Stomach Pain'], status: 'done' },
+    { id: 4, queueNum: '004', name: 'Pedro Garcia', age: '23', service: 'Pediatrics', symptoms: ['Headache', 'Fever'], status: 'done' },
+    { id: 5, queueNum: '005', name: 'Rosa Martinez', age: '25', service: 'Pediatrics', symptoms: ['Cough', 'Sore Throat'], status: 'in progress' },
+    { id: 6, queueNum: '006', name: 'Carlos Lopez', age: '21', service: 'Pediatrics', symptoms: ['Fever', 'Vomiting'], status: 'waiting' },
+    { id: 7, queueNum: '007', name: 'Linda Torres', age: '27', service: 'Pediatrics', symptoms: ['Ear Pain'], status: 'waiting' },
+    { id: 8, queueNum: '008', name: 'Miguel Ramos', age: '29', service: 'Pediatrics', symptoms: ['Diarrhea', 'Stomach Pain'], status: 'waiting' },
   ]);
 
   const symptomsList = [
@@ -70,13 +70,15 @@ const AguraySystem = () => {
     setMobileStep('form');
   };
 
-  const handleSubmitForm = () => {
+  
+  const handleSubmitForm = () => { //takes what patient typed in forms and saves into queue list/table in dashboard
     const newQueueNum = String(patients.length + 1).padStart(3, '0');
     setQueueNumber(newQueueNum);
     setPatients([...patients, {
       id: patients.length + 1,
       queueNum: newQueueNum,
       name: formData.name,
+      age: formData.age,
       service: formData.service,
       symptoms: formData.symptoms,
       status: 'waiting'
@@ -150,7 +152,7 @@ const AguraySystem = () => {
               className="h-24 mx-auto mb-4"
             />
             <CardDescription>De Valley Medical Clinic</CardDescription>
-            <p className="text-sm text-green-600 font-medium">Pediatrics Department</p>
+            <p className="text-sm text-green-600 font-medium">General Consultation Department</p>
           </CardHeader>
           
           <CardContent className="space-y-3">
@@ -272,13 +274,13 @@ const AguraySystem = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number</Label>
+                  <Label htmlFor="age">Age</Label>
                   <Input
-                    id="phone"
+                    id="age"
                     type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                    placeholder="Enter your phone number"
+                    value={formData.age}
+                    onChange={(e) => setFormData({...formData, age: e.target.value})}
+                    placeholder="Enter your age"
                   />
                 </div>
 
@@ -322,7 +324,7 @@ const AguraySystem = () => {
                 <div className="space-y-3 pt-4">
                   <Button
                     onClick={handleSubmitForm}
-                    disabled={!formData.name || !formData.phone || formData.symptoms.length === 0}
+                    disabled={!formData.name || !formData.age || formData.symptoms.length === 0}
                     className="w-full bg-green-600 hover:bg-green-700"
                     size="lg"
                   >
@@ -404,7 +406,7 @@ const AguraySystem = () => {
               <Button
                 onClick={() => {
                   setMobileStep('landing');
-                  setFormData({ name: '', phone: '', service: 'Pediatrics', symptoms: [] });
+                  setFormData({ name: '', age: '', service: 'Pediatrics', symptoms: [] });
                   setQueueNumber(null);
                   setShowNotification(false);
                 }}
@@ -681,6 +683,7 @@ const AguraySystem = () => {
                     <tr className="border-b bg-muted/50">
                       <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Queue #</th>
                       <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Patient Name</th>
+                      <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Age</th>
                       <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Service</th>
                       <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Symptoms</th>
                       <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Status</th>
@@ -691,6 +694,7 @@ const AguraySystem = () => {
                       <tr key={patient.id} className="border-b transition-colors hover:bg-muted/50">
                         <td className="p-4 align-middle font-semibold">#{patient.queueNum}</td>
                         <td className="p-4 align-middle">{patient.name}</td>
+                        <td className="p-4 align-middle">{patient.age}</td>
                         <td className="p-4 align-middle text-muted-foreground">{patient.service}</td>
                         <td className="p-4 align-middle">
                           <div className="flex flex-wrap gap-1 max-w-xs">
