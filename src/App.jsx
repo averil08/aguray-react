@@ -11,7 +11,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 const AguraySystem = () => {
   const [view, setView] = useState('choice');
   const [mobileStep, setMobileStep] = useState('landing');
-  const [formData, setFormData] = useState({ name: '', ageRange: '', service: 'Pediatrics', symptoms: [], isPWD: false, isPregnant: false });
+  const [formData, setFormData] = useState({ name: '', ageRange: '', service: 'General Consultation', symptoms: [], isPWD: false, isPregnant: false });
   const [queueNumber, setQueueNumber] = useState(null);
   const [currentServing, setCurrentServing] = useState(5);
   const [avgWaitTime, setAvgWaitTime] = useState(15);
@@ -19,14 +19,14 @@ const AguraySystem = () => {
   const [notificationMessage, setNotificationMessage] = useState('');
   
   const [patients, setPatients] = useState([
-    { id: 1, queueNum: '001', name: 'Maria Santos', age: '25', service: 'Pediatrics', symptoms: ['Fever', 'Cough'], status: 'done' },
-    { id: 2, queueNum: '002', name: 'Juan Dela Cruz', age: '23', service: 'Pediatrics', symptoms: ['Rash', 'Itching'], status: 'done' },
-    { id: 3, queueNum: '003', name: 'Ana Reyes', age: '20', service: 'Pediatrics', symptoms: ['Stomach Pain'], status: 'done' },
-    { id: 4, queueNum: '004', name: 'Pedro Garcia', age: '23', service: 'Pediatrics', symptoms: ['Headache', 'Fever'], status: 'done' },
-    { id: 5, queueNum: '005', name: 'Rosa Martinez', age: '25', service: 'Pediatrics', symptoms: ['Cough', 'Sore Throat'], status: 'in progress' },
-    { id: 6, queueNum: '006', name: 'Carlos Lopez', age: '21', service: 'Pediatrics', symptoms: ['Fever', 'Vomiting'], status: 'waiting' },
-    { id: 7, queueNum: '007', name: 'Linda Torres', age: '27', service: 'Pediatrics', symptoms: ['Ear Pain'], status: 'waiting' },
-    { id: 8, queueNum: '008', name: 'Miguel Ramos', age: '29', service: 'Pediatrics', symptoms: ['Diarrhea', 'Stomach Pain'], status: 'waiting' },
+    { id: 1, queueNum: '001', name: 'Maria Santos', age: '25', service: 'General Consultation', symptoms: ['Fever', 'Cough'], status: 'done' },
+    { id: 2, queueNum: '002', name: 'Juan Dela Cruz', age: '23', service: 'General Consultation', symptoms: ['Rash', 'Itching'], status: 'done' },
+    { id: 3, queueNum: '003', name: 'Ana Reyes', age: '20', service: 'General Consultation', symptoms: ['Stomach Pain'], status: 'done' },
+    { id: 4, queueNum: '004', name: 'Pedro Garcia', age: '23', service: 'General Consultation', symptoms: ['Headache', 'Fever'], status: 'done' },
+    { id: 5, queueNum: '005', name: 'Rosa Martinez', age: '25', service: 'General Consultation', symptoms: ['Cough', 'Sore Throat'], status: 'in progress' },
+    { id: 6, queueNum: '006', name: 'Carlos Lopez', age: '21', service: 'General Consultation', symptoms: ['Fever', 'Vomiting'], status: 'waiting' },
+    { id: 7, queueNum: '007', name: 'Linda Torres', age: '27', service: 'General Consultation', symptoms: ['Ear Pain'], status: 'waiting' },
+    { id: 8, queueNum: '008', name: 'Miguel Ramos', age: '29', service: 'General Consultation', symptoms: ['Diarrhea', 'Stomach Pain'], status: 'waiting' },
   ]);
 
   const symptomsList = [
@@ -147,7 +147,7 @@ const AguraySystem = () => {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <img 
-              src="https://i.postimg.cc/mkdgfmcS/aguray-logo.png" 
+              src="logo.png" 
               alt="Aguray Logo" 
               className="h-24 mx-auto mb-4"
             />
@@ -169,7 +169,7 @@ const AguraySystem = () => {
               variant="secondary"
               className="w-full h-12"
             >
-              Pediatrics Dashboard
+              General Consultation Dashboard
               <ChevronRight className="w-5 h-5 ml-2" />
             </Button>
 
@@ -202,12 +202,12 @@ const AguraySystem = () => {
           </Button>
           <div className="flex items-center gap-3">
             <img 
-              src="https://i.postimg.cc/mkdgfmcS/aguray-logo.png" 
+              src="logo.png" 
               alt="Aguray Logo" 
               className="h-12 bg-white rounded-lg p-1"
             />
             <div>
-              <p className="text-green-100 text-sm">Pediatrics Queue</p>
+              <p className="text-green-100 text-sm">General Consultation Queue</p>
             </div>
           </div>
         </div>
@@ -287,7 +287,7 @@ const AguraySystem = () => {
                 <div className="space-y-2">
                   <Label>Service</Label>
                   <div className="p-4 rounded-lg border-2 border-green-600 bg-green-50">
-                    <p className="font-medium text-green-700">Pediatrics</p>
+                    <p className="font-medium text-green-700">General Consultation</p>
                   </div>
                 </div>
 
@@ -406,7 +406,7 @@ const AguraySystem = () => {
               <Button
                 onClick={() => {
                   setMobileStep('landing');
-                  setFormData({ name: '', age: '', service: 'Pediatrics', symptoms: [] });
+                  setFormData({ name: '', age: '', service: 'General Consultation', symptoms: [] });
                   setQueueNumber(null);
                   setShowNotification(false);
                 }}
@@ -431,7 +431,7 @@ const AguraySystem = () => {
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
-                src="https://i.postimg.cc/mkdgfmcS/aguray-logo.png" 
+                src="logo.png" 
                 alt="Aguray Logo" 
                 className="h-10"
               />
@@ -488,7 +488,7 @@ const AguraySystem = () => {
               <CardContent className="space-y-4">
                 <div className="text-center py-6">
                   <div className="text-5xl font-bold text-green-600 mb-2">
-                    Pediatrics
+                    General Consultation
                   </div>
                   <p className="text-gray-600">Primary Service</p>
                 </div>
@@ -588,12 +588,12 @@ const AguraySystem = () => {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3">
               <img 
-                src="https://i.postimg.cc/mkdgfmcS/aguray-logo.png" 
+                src="logo.png" 
                 alt="Aguray Logo" 
                 className="h-10"
               />
               <div>
-                <h1 className="text-xl font-bold text-gray-900">Aguray Dashboard – Pediatrics</h1>
+                <h1 className="text-xl font-bold text-gray-900">Aguray Dashboard – General Consultation</h1>
                 <p className="text-sm text-gray-600">De Valley Medical Clinic Queue Management</p>
               </div>
             </div>
